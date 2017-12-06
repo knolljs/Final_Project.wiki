@@ -5,10 +5,10 @@ For our final project, we chose to create a slide puzzle game using the VGA port
 Top Level Block Diagram
 ![Block design](https://i.imgur.com/rLW3Ncm.png)
 
-PLL
+pll
 
 
-VGA_controller
+vga_controller
 
 
 hw_image_generator
