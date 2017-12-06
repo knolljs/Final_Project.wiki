@@ -4,7 +4,7 @@ For our final project, we chose to create a slide puzzle game using the VGA port
 **Design:** 
 ![Block design](https://i.imgur.com/rLW3Ncm.png)
 
-**Contributions: **
+**Contributions:**
 ·	Austin Zimmers: We both worked on the code every time we met for the project. Jack did most of the actual writing of the code but we both thought through the logic of it and contributed ideas. We also were both involved in troubleshooting and trying to fix errors. If there was a problem we didn't know how to solve, I would try doing some research to find a solution if I couldn't come up with a solution on my own. I also took the lead on creating the Wiki since Jack had typed more of the code. We were both involved in all steps of the process.
 
 
