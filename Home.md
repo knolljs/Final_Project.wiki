@@ -2,7 +2,17 @@
 For our final project, we chose to create a slide puzzle game using the VGA port of the ALTERA FPGA board. The game has a 3 by 3 grid of different colored squares, with one black square that represents the "empty" space. The colored squares have to be arranged in a particular order to match the given patter. You use the push buttons on the FPGA to move the black square around the board. If you move the black square to the right, for example, it will swap places with the square currently to the right of it, so the black square can only move in a direction that has a square to swap with. 
 
 **Design:** 
+Top Level Block Diagram
 ![Block design](https://i.imgur.com/rLW3Ncm.png)
+
+PLL
+
+
+VGA_controller
+
+
+hw_image_generator
+
 
 **Contributions:**
 ·	Austin Zimmers: We both worked on the code every time we met for the project. Jack did most of the actual writing of the code but we both thought through the logic of it and contributed ideas. We also were both involved in troubleshooting and trying to fix errors. If there was a problem we didn't know how to solve, I would try doing some research to find a solution if I couldn't come up with a solution on my own. I also took the lead on creating the Wiki since Jack had typed more of the code. We were both involved in all steps of the process.
