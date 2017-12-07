@@ -52,7 +52,9 @@ The majority of the code in the hw_image_generator.vhd file we wrote from scratc
 **Conclusion:**
 
 Overall this project was a pretty interesting and valuable learning experience. We didn't have very much familiarity with VHDL or hardware programming, but this project allowed us to start learning how to do some more advanced stuff in VHDL and illustrated some other applications of an FPGA board. We are both more familiar with software programming, so one of the biggest challenges for this project was changing our thinking to be more hardware programming oriented and also just figuring out some of the tricks in both VHDL and Quartus. 
+
 	It was also a challenge to learn how the VGA connection worked and how to use the FPGA board to display things on the monitor. We ran into a lot of issues that stemmed from just not being familiar with this type of programming or VGA. For example, we forgot to include a clock in our process at first which resulted in some pretty troubling run-time errors. Another issue we had was the push buttons were registering as being pressed multiple times because of how quickly the code would recheck the statuses of the button. It was difficult to get only one move because of this, but we were able to fix it by adding in a counter so it would check the button every half-second instead of as quickly as the clock cycled.
+
 	This project was both challenging and interesting, and it allowed us to freely choose a topic that was interesting to us. We had to apply things we learned in class with things we had to learn outside of class to create this game from scratch, and it was very satisfying to finally get things working correctly in the end.
 
 **References:**
