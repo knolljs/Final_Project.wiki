@@ -4,22 +4,22 @@ For our final project, we chose to create a slide puzzle game using the VGA port
 
 **Design:** 
 
-Top Level Block Diagram
+**Top Level Block Diagram**
 ![Block design](https://i.imgur.com/rLW3Ncm.png)
 
-altpll0
+**altpll0**
 
 ![pll](https://i.imgur.com/QPemIdH.png)
 
 The altpll0 takes in the 50MHz clock that the board provides and outputs the 108MHz clock that we need for the monitor we were using. We borrowed all of this code from the link in references. The only thing we changed was the frequency of the output clock. We did this by right clicking on the symbol and clicking the bold option and clicked through till we found the output clock section, changing the value to 108 and clicking finish.
 
-vga_controller
+**vga_controller**
 
 ![vga_controller](https://i.imgur.com/CUvbg8O.png)
 
 The vga_controller takes in the clock that the altpll0 outputted and does various things to allow for VGA output. It sends the h_sync, v_sync, n_blank, and n_sync to their respective vga output pins and disp_ena, column[31...0], and row[31...0] to hw_image_generator. We borrowed all of this code from the link in references but changed a few of the values according to the parameters of the monitor we are using. The website we used to get the code also has a table of parameter values for different monitor types. After initially downloading the code and running it without changing anything, our monitor displayed a message telling us the optimal pixel dimensions (for us it was 1280X1024) and from there we were able to get the other values that we needed.
 
-hw_image_generator
+**hw_image_generator**
 ![hw_image_generator](https://i.imgur.com/ePGGinK.png)
 The hw_image_generator contains the bulk of the code that we wrote. It takes in the disp_ena, column[31...0], and row[31...0] from the vga_controller and uses them for displaying on the screen. VGA's display line by line so that is what the row and column are for. When the disp_ena is '0', this is called blanking time and the screen is set to black. When disp_ena is '1' it displays what we want it to (this will be explained in more detail later). 
 
