@@ -1,18 +1,21 @@
 **Intro:**
-For our final project, we chose to create a slide puzzle game using the VGA port of the ALTERA FPGA board. The game has a 3 by 3 grid of different colored squares, with one black square that represents the "empty" space. The colored squares have to be arranged in a particular order to match the given patter. You use the push buttons on the FPGA to move the black square around the board. If you move the black square to the right, for example, it will swap places with the square currently to the right of it, so the black square can only move in a direction that has a square to swap with. 
+For our final project, we chose to create a slide puzzle game using the VGA port of the ALTERA FPGA board. The game has a 3 by 3 grid of different colored squares, with one black square that represents the "empty" space. The colored squares have to be arranged in a particular order to match the given pattern. You use the four push buttons on the FPGA to move the black square around the board (up, down, left right). If you move the black square to the right, for example, it will swap places with the square currently to the right of it, so the black square can only move in a direction that has a square to swap with. There is also a switch that, when on, shows you the solution. We included three 7 segment displays that shows the number of legal moves you have made from 000 to 999.
 
 **Design:** 
 Top Level Block Diagram
 ![Block design](https://i.imgur.com/rLW3Ncm.png)
 
-pll
-
+altpll0
+![pll](https://i.imgur.com/QPemIdH.png)
+The altpll0 takes in the 50MHz clock that the board provides and outputs the 108MHz clock that we need for the monitor we were using. We borrowed all of this code from the link in references. The only thing we changed was the frequency of the output clock. We did this by right clicking on the symbol and clicking the bold option and clicked through till we found the output clock section, changing the value to 108 and clicking finish.
 
 vga_controller
-
+![vga_controller](https://i.imgur.com/CUvbg8O.png)
+The vga_controller takes in the clock that the altpll0 outputted and does various things to allow for VGA output. It sends the h_sync, v_sync, n_blank, and n_sync to their respective vga output pins and disp_ena, column[31...0], and row[31...0] to hw_image_generator. We borrowed all of this code from the link in references but changed a few of the values according to the parameters of the monitor we are using. The website we used to get the code also has a table of parameter values for different monitor types. After initially downloading the code and running it without changing anything, our monitor displayed a message telling us the optimal pixel dimensions (for us it was 1280X1024) and from there we were able to get the other values that we needed.
 
 hw_image_generator
-
+![hw_image_generator](https://i.imgur.com/ePGGinK.png)
+The hw_image_generator contains the bulk of the code that we wrote. It takes in the disp_ena, column[31...0], and row[31...0] from the vga_controller and uses them for displaying on the screen. VGA's display line by line so that is what the row and column are for. When the disp_ena is '0', this is called blanking time and the screen is set to black. When disp_ena is '1' it displays what we want it to (this will be explained in more detail later). 
 
 **Contributions:**
 ·	Austin Zimmers: We both worked on the code every time we met for the project. Jack did most of the actual writing of the code but we both thought through the logic of it and contributed ideas. We also were both involved in troubleshooting and trying to fix errors. If there was a problem we didn't know how to solve, I would try doing some research to find a solution if I couldn't come up with a solution on my own. I also took the lead on creating the Wiki since Jack had typed more of the code. We were both involved in all steps of the process.
